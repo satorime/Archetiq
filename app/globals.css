@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+    background-color: #0f0f0f;
+    color: #e8e4dc;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  button {
+    font-family: inherit;
+  }
+}
+
+/* ─── Motion tokens ──────────────────────────────────────── */
+
+@keyframes enterUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes progressFill {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ─── Utility classes ────────────────────────────────────── */
+
+.animate-enter {
+  animation: enterUp 280ms cubic-bezier(0, 0, 0.2, 1) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 200ms ease both;
+}
+
+.animate-progress {
+  animation: progressFill 2.5s cubic-bezier(0.45, 0, 0.12, 1) forwards;
+}
+
+/* ─── Option card hover (desktop only) ───────────────────── */
+
+.option-card {
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.option-card:not(.option-card--selected):hover {
+  background-color: #191919 !important;
+  border-color: #262626 !important;
+}
+
+.option-card--selected {
+  border-color: #f5a623 !important;
+  background-color: #1a1500 !important;
+}
+
+/* ─── Amber dot reveal on selected card ─────────────────── */
+
+.option-dot {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.option-card--selected .option-dot {
+  opacity: 1;
+}
+
+/* ─── Back link ──────────────────────────────────────────── */
+
+.back-link {
+  color: #383838;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: color 140ms ease;
+  letter-spacing: 0;
+}
+
+.back-link:hover {
+  color: #666;
+}
+
+/* ─── Primary amber pill button ─────────────────────────── */
+
+.btn-primary {
+  display: block;
+  width: 100%;
+  background-color: #f5a623;
+  color: #0f0f0f;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+  padding: 15px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 140ms ease, transform 120ms ease;
+}
+
+.btn-primary:hover {
+  background-color: #eea020;
+}
+
+.btn-primary:active {
+  transform: scale(0.975);
+}
+
+/* ─── Muted text link ────────────────────────────────────── */
+
+.btn-ghost {
+  display: block;
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #333;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 10px 0;
+  text-align: center;
+  transition: color 140ms ease;
+  font-family: inherit;
+}
+
+.btn-ghost:hover {
+  color: #555;
+}
